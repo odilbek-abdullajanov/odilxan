@@ -42,3 +42,9 @@ seek.oninput=()=>{if(audio.duration)audio.currentTime=audio.duration*seek.value/
 audio.ontimeupdate=()=>{if(audio.duration)seek.value=1000*audio.currentTime/audio.duration};
 document.addEventListener('click',()=>{if(auto&&audio.paused)start();auto=false},{once:true});
 start();
+const stamp=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+audio.addEventListener('timeupdate',()=>$('#elapsed').textContent=stamp(audio.currentTime));
+audio.addEventListener('durationchange',()=>$('#duration').textContent=stamp(audio.duration||0));
+for(const event of ['play','pause'])audio.addEventListener(event,()=>$('.player').classList.toggle('playing',!audio.paused));
+$('.player').classList.toggle('playing',!audio.paused);
+if(audio.duration) document.getElementById("duration").textContent=stamp(audio.duration);
